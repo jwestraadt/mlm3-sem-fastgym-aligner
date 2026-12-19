@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+SEM-FASTGym/
+cache/
+runs/
+solver/model/self_check*.json

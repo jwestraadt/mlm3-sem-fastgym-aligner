@@ -1,0 +1,114 @@
+{
+ "config": {
+  "mode": "jv",
+  "eps": 0.0,
+  "sigma": [
+   0.725,
+   0.75,
+   0.65
+  ],
+  "calib": null,
+  "calib_edges": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "reread": true,
+  "carry": false,
+  "check": 1,
+  "diag": 0.1,
+  "diag_max": 2,
+  "budget_aware": true,
+  "best_start": false,
+  "max_moves": 40,
+  "guard": true,
+  "max_reads": 4,
+  "max_jump": 0,
+  "probe_back": true,
+  "handoff": "sharpest",
+  "gate": 0.0,
+  "guard_below": 15,
+  "back_above": true,
+  "evidence": false,
+  "record": false,
+  "stig_src": "own",
+  "focus_src": "focus",
+  "ev_p0": [
+   0.9,
+   0.9
+  ],
+  "ev_s0": [
+   0.3,
+   0.3
+  ],
+  "ev_cl": [
+   0.03,
+   0.03
+  ],
+  "ev_sn": [
+   0.4,
+   0.4
+  ],
+  "ev_w": [
+   0.1,
+   0.1
+  ],
+  "ev_sw": [
+   1.5,
+   1.5
+  ],
+  "ev_bias": [
+   0.0,
+   0.0
+  ],
+  "ev_model": "mean",
+  "ev_geom": null,
+  "ev_lam": [
+   1.0,
+   1.0
+  ],
+  "verify_feat": "st_ref"
+ },
+ "note": "Final setting of the jump-then-verify controller: pair-network jump with guard, verify stage on the structure-tensor score st_ref (solver/st_score.py, ported under the MIT License), no network vote at the stop. Chosen with held-out network reads only; see solver/REPORT.md.",
+ "rule": "mean over caps N in (6, 8, 10, 12, 15, 20, 25, 50) of exact success at cap N (budget-aware runs, every lattice start); ties: success at cap 50, then fewer images at cap 50; then the earlier setting of the grid",
+ "network": {
+  "pair": "solver/model/pairnet/model.pt (trained on all 40 volumes)"
+ },
+ "held_out_estimate": {
+  "caps": [
+   6,
+   8,
+   10,
+   12,
+   15,
+   20,
+   25,
+   50
+  ],
+  "random_folds_exact_success": {
+   "6": 0.3986822378284542,
+   "8": 0.6039217233488519,
+   "10": 0.7542807543596622,
+   "12": 0.8256529629921882,
+   "15": 0.8790341671269628,
+   "20": 0.9051526868144875,
+   "25": 0.921644440937426,
+   "50": 0.926931271206502
+  },
+  "session_holdout_exact_success": {
+   "6": 0.1766748204844946,
+   "8": 0.3030458454983035,
+   "10": 0.5043004813382782,
+   "12": 0.6630237512822537,
+   "15": 0.7868302690759883,
+   "20": 0.8573739446066441,
+   "25": 0.8827428391067624,
+   "50": 0.8959204608222204
+  }
+ }
+}

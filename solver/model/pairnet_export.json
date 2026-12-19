@@ -1,0 +1,44 @@
+{
+ "source": "solver/model/pairnet/model.pt",
+ "crop": 256,
+ "inputs": "a, b: float32 (n, crop, crop), grey levels of frame A and its focus partner B (B = A + s focus steps), same crop of both frames",
+ "output": "float32 (n, 3): r = (optimum - A) / (B - A) along focus; ux, uy = (A - optimum) / (B - A) in DAC for stigmator X, Y (see solver/pairnet.py)",
+ "five_crop": "the controller averages the outputs over five crops of the frame (centre and four corners), outside the graph",
+ "torchscript": "pairnet_torchscript.pt",
+ "onnx": "pairnet.onnx",
+ "onnx_opset": 18,
+ "torch": "2.16.0+cu132",
+ "written": "2026-12-18 08:25:12",
+ "parity": {
+  "torchscript_cpu": {
+   "max_abs_diff_per_crop": 0.0,
+   "max_abs_diff_five_crop_mean": 0.0
+  },
+  "onnx_cpu_vs_torch_cpu": {
+   "max_abs_diff_per_crop": 4.9233436584472656e-05,
+   "max_abs_diff_five_crop_mean": 1.4156103134155273e-05
+  },
+  "torchscript_cuda": {
+   "max_abs_diff_per_crop": 0.0,
+   "max_abs_diff_five_crop_mean": 0.0
+  },
+  "onnx_cpu_vs_torch_cuda": {
+   "max_abs_diff_five_crop_mean": 0.005381345748901367
+  },
+  "torch_cpu_vs_torch_cuda": {
+   "max_abs_diff_five_crop_mean": 0.005367189645767212
+  },
+  "pairs": {
+   "n": 48,
+   "frame_shape": [
+    388,
+    388
+   ],
+   "dtype": "uint8",
+   "output_range": [
+    -3.7098419666290283,
+    8.434491157531738
+   ]
+  }
+ }
+}

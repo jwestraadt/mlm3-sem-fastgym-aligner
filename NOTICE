@@ -1,0 +1,25 @@
+mlm3-sem-fastgym-aligner - jump-then-verify auto-aligner for SEM focus and stigmation,
+a solution to challenge 3.25 of the ML in Microscopy Hackathon 3
+Copyright 2026 Johan Westraadt; written with the support of Claude, Anthropic's AI model.
+
+Licensed under the MIT License (see LICENSE).
+
+This work builds on, and does not include:
+
+  SEM-FASTGym (https://github.com/zzy-kevin/SEM-FASTGym), MIT License,
+  Copyright (c) 2026 Kevin Zhang, Magnus Ma, Luke Menezes, Yutong Liu, Yin Zhu, Masha Stanko,
+  Zhi Yi Wang, Dian Yu, Jane Howe, and Jason Hattrick-Simpers.
+  Its simulator, benchmark protocol and sharpness feature are used at run time.
+
+  SEM-FASTGym Dataset V1.0 (https://doi.org/10.5281/zenodo.25042491), CC BY 4.0.
+  The network weights in solver/model/ were trained on this dataset.
+
+This work includes a port of one function from:
+
+  mic3-fast-sem-autofocus (https://github.com/iamkucuk/mic3-fast-sem-autofocus), MIT License,
+  Copyright (c) 2026 MIC Hackathon 3 Team, commit 2e531068c26ac2d0f8e2969a23acca0ecef5a5a0.
+  The structure-tensor sharpness score in solver/st_score.py; the full licence text is kept in that file.
+
+The two-image network follows the idea of DeepFocus (Schubert, Saxena, Kornfeld, Nature Communications 2024,
+arXiv:2305.04977). No DeepFocus code or weights are used. Their paper notes a patent application on the method
+(EP21212051); check its status before any commercial use.
