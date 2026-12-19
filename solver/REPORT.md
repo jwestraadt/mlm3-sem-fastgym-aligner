@@ -1,6 +1,6 @@
 ---
 title: "Fast autofocus and autostigmation on SEM-FASTGym: jump, then verify"
-subtitle: "ML in Microscopy Hackathon 3, challenge 3.25 (Fast and Robust Autofocus-Autostigmation Adjustment on SEM): solution report"
+subtitle: "ML in Microscopy Hackathon 3, challenge 3.25 (Fast and Robust Autofocus-Autostigmation Adjustment on SEM): a study done out of interest after the event, not a competition entry"
 author: "Johan Westraadt"
 date: "December 2026"
 documentclass: article
@@ -64,6 +64,6 @@ Each "this work" column is a separate run told that budget; the other rows are o
 # Credits
 
 - **SEM-FASTGym** (Kevin Zhang, Magnus Ma, Luke Menezes, Yutong Liu, Yin Zhu, Masha Stanko, Zhi Yi Wang, Dian Yu, Jane Howe, Jason Hattrick-Simpers; Department of Materials Science and Engineering, University of Toronto): the challenge, the dataset ([doi:10.5281/zenodo.25042491](https://doi.org/10.5281/zenodo.25042491)), simulator, benchmark protocol, baselines and RL agent ([github.com/zzy-kevin/SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym), MIT). Their paper is in preparation.
-- **The verify-stage sharpness score** is ported from another hackathon team's solution, [github.com/iamkucuk/mic3-fast-sem-autofocus](https://github.com/iamkucuk/mic3-fast-sem-autofocus) (MIT, notice kept in `solver/st_score.py`). It replaced SEM-FASTGym's single-scale version of the same measure and added up to 3 points. Their own controller reports higher accuracy than ours at 25 and 50 images; ours is faster.
+- **The verify-stage sharpness score** is ported from another hackathon team's solution, [github.com/iamkucuk/mic3-fast-sem-autofocus](https://github.com/iamkucuk/mic3-fast-sem-autofocus) (MIT, notice kept in `solver/st_score.py`). It replaced SEM-FASTGym's single-scale version of the same measure and added up to 3 points. The idea of this score is theirs. It is not novel in itself (the smallest structure-tensor eigenvalue is a standard sharpness measure), but it helped this solution. Their own controller reports higher accuracy than ours at 25 and 50 images; ours is faster.
 - **DeepFocus** (Schubert, Saxena, Kornfeld, *Nature Communications* 2024, [arXiv:2305.04977](https://arxiv.org/abs/2305.04977)) introduced reading focus and astigmatism from two images with a CNN, the idea behind the jump. A patent application on that method is noted in their paper (EP21212051).
 - **The organisers of the ML in Microscopy Hackathon 3** for hosting the event. Written with the support of Claude, Anthropic's AI model.

@@ -1,7 +1,7 @@
 # SEM-FASTGym aligner: jump, then verify
 
 A solution to challenge 3.25, *Fast and Robust Autofocus-Autostigmation Adjustment on SEM*, of the ML in Microscopy
-Hackathon 3. The challenge, its dataset and its benchmark,
+Hackathon 3. **I did this out of interest after the event. It is not a submission to the competition.** The challenge, its dataset and its benchmark,
 [SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym), come from the group of Jason Hattrick-Simpers and Jane Howe at
 the University of Toronto. The task: start at a random focus and stigmator setting, take as
 few images as possible, and stop exactly on the expert's optimum, on specimens the controller has not seen.
@@ -229,6 +229,9 @@ pandoc REPORT.md -o REPORT.pdf --columns=400 --pdf-engine=xelatex -V mainfont="C
 - **The verify-stage sharpness score** is ported from another team's solution to this challenge,
   [iamkucuk/mic3-fast-sem-autofocus](https://github.com/iamkucuk/mic3-fast-sem-autofocus) (MIT). Their licence notice
   is kept in `solver/st_score.py`. Their own controller reports higher accuracy than this one at 25 and 50 images.
+  I took the idea of this score from their submission. The score is not novel in itself (it is the smallest
+  eigenvalue of the image's structure tensor, a standard sharpness measure, and SEM-FASTGym already ships a
+  single-scale version of it), but using it at three scales helped this solution.
 - **DeepFocus** (Schubert, Saxena and Kornfeld, *Nature Communications* 2024,
   [arXiv:2305.04977](https://arxiv.org/abs/2305.04977)) introduced reading focus and astigmatism from two images with
   a CNN, the idea behind the jump stage. No DeepFocus code or weights are used. Their paper notes a patent

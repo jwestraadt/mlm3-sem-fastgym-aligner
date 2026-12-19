@@ -1,5 +1,6 @@
 mlm3-sem-fastgym-aligner - jump-then-verify auto-aligner for SEM focus and stigmation,
-a solution to challenge 3.25 of the ML in Microscopy Hackathon 3
+a solution to challenge 3.25 of the ML in Microscopy Hackathon 3, done out of interest after the event
+(not a submission to the competition)
 Copyright 2026 Johan Westraadt; written with the support of Claude, Anthropic's AI model.
 
 Licensed under the MIT License (see LICENSE).
