@@ -14,7 +14,7 @@ header-includes:
 
 # Summary
 
-**The task.** SEM-FASTGym replays 25,346 real micrographs (40 volumes, 10 specimens, one Hitachi SU7000) recorded on a lattice of focus, stigmator X and stigmator Y settings around an expert-chosen optimum. A controller starts at a random lattice point, asks for images (each one costs a step, the start image included) and must stop *exactly* on the optimum. The challenge asks for few images and for accuracy on specimens the controller has not seen.
+**The task.** SEM-FASTGym replays 25,346 real micrographs (40 volumes, 10 specimens, one Hitachi SU7000 at the University of Toronto) recorded on a lattice of focus, stigmator X and stigmator Y settings around an expert-chosen optimum. A controller starts at a random lattice point, asks for images (each one costs a step, the start image included) and must stop *exactly* on the optimum. The challenge asks for few images and for accuracy on specimens the controller has not seen.
 
 **The solution.** Two stages. *Jump:* a small neural network looks at two images one focus step apart and estimates how far the optimum is on all three controls; the controller moves there. This gets close in a few images. *Verify:* a sharpness score is compared between the candidate and its neighbours; the controller moves to any sharper neighbour and stops when the candidate wins. This finds the exact point. A guard stops the occasional bad jump, and the controller plans around the image budget it is given.
 
@@ -63,7 +63,7 @@ Each "this work" column is a separate run told that budget; the other rows are o
 
 # Credits
 
-- **SEM-FASTGym** (Kevin Zhang, Magnus Ma, Luke Menezes, Yutong Liu, Yin Zhu, Masha Stanko, Zhi Yi Wang, Dian Yu, Jane Howe, Jason Hattrick-Simpers; University of Toronto): the dataset ([doi:10.5281/zenodo.25042491](https://doi.org/10.5281/zenodo.25042491)), simulator, benchmark protocol, baselines and RL agent ([github.com/zzy-kevin/SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym), MIT). Their paper is in preparation.
+- **SEM-FASTGym** (Kevin Zhang, Magnus Ma, Luke Menezes, Yutong Liu, Yin Zhu, Masha Stanko, Zhi Yi Wang, Dian Yu, Jane Howe, Jason Hattrick-Simpers; Department of Materials Science and Engineering, University of Toronto): the challenge, the dataset ([doi:10.5281/zenodo.25042491](https://doi.org/10.5281/zenodo.25042491)), simulator, benchmark protocol, baselines and RL agent ([github.com/zzy-kevin/SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym), MIT). Their paper is in preparation.
 - **The verify-stage sharpness score** is ported from another hackathon team's solution, [github.com/iamkucuk/mic3-fast-sem-autofocus](https://github.com/iamkucuk/mic3-fast-sem-autofocus) (MIT, notice kept in `solver/st_score.py`). It replaced SEM-FASTGym's single-scale version of the same measure and added up to 3 points. Their own controller reports higher accuracy than ours at 25 and 50 images; ours is faster.
 - **DeepFocus** (Schubert, Saxena, Kornfeld, *Nature Communications* 2024, [arXiv:2305.04977](https://arxiv.org/abs/2305.04977)) introduced reading focus and astigmatism from two images with a CNN, the idea behind the jump. A patent application on that method is noted in their paper (EP21212051).
-- **The hackathon organisers** ([github.com/christophys/MLM3_Challenges](https://github.com/christophys/MLM3_Challenges)) for the challenge. Written with the support of Claude, Anthropic's AI model.
+- **The organisers of the ML in Microscopy Hackathon 3** for hosting the event. Written with the support of Claude, Anthropic's AI model.

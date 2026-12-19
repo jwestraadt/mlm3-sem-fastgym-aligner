@@ -1,8 +1,9 @@
 # SEM-FASTGym aligner: jump, then verify
 
-A solution to challenge 3.25, *Fast and Robust Autofocus-Autostigmation Adjustment on SEM*, of the
-[ML in Microscopy Hackathon 3](https://github.com/christophys/MLM3_Challenges). The task, on the
-[SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym) benchmark: start at a random focus and stigmator setting, take as
+A solution to challenge 3.25, *Fast and Robust Autofocus-Autostigmation Adjustment on SEM*, of the ML in Microscopy
+Hackathon 3. The challenge, its dataset and its benchmark,
+[SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym), come from the group of Jason Hattrick-Simpers and Jane Howe at
+the University of Toronto. The task: start at a random focus and stigmator setting, take as
 few images as possible, and stop exactly on the expert's optimum, on specimens the controller has not seen.
 
 The controller works in two stages. A small neural network reads two images one focus step apart and **jumps** close to
@@ -43,17 +44,31 @@ These are results on recorded images from one microscope. The method has not bee
 
 ## The dataset
 
-Everything here was trained and measured on the **SEM-FASTGym Dataset V1.0** by Zhang et al. (University of Toronto):
+Everything here was trained and measured on the **SEM-FASTGym Dataset V1.0** (Kevin Zhang, Jane Howe and Jason
+Hattrick-Simpers, University of Toronto):
 
 - **Where:** Zenodo, [doi:10.5281/zenodo.25042491](https://doi.org/10.5281/zenodo.25042491)
-  (file `SEM-FASTGym_v1.0.zip`, about 2.5 GB; licence CC BY 4.0).
-- **What:** 25,346 real SEM micrographs (388 x 388 pixels) in 40 volumes from 10 specimens, recorded on a Hitachi
-  SU7000. Each volume is a 7 x 7 x 7, 9 x 9 x 9 or 11 x 11 x 11 lattice of focus, stigmator X and stigmator Y settings
-  around an expert-chosen optimum.
+  (file `SEM-FASTGym_v1.0.zip`, about 2.7 GB; licence CC BY 4.0).
+- **What:** 25,346 real SEM micrographs (8-bit, 388 x 388 pixels) in 40 volumes from 10 specimens, recorded on a
+  Hitachi SU7000 at the Open Centre for the Characterization of Advanced Materials (OCCAM), University of Toronto.
+  Each volume is a cubic lattice of focus, stigmator X and stigmator Y settings around an expert-tuned optimum:
+  13 volumes of 7 x 7 x 7, 25 of 9 x 9 x 9 and 2 of 11 x 11 x 11.
 - **Code that reads it:** [github.com/zzy-kevin/SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym) (simulator,
   benchmark and baselines, MIT). Its `scripts/download_dataset.py` downloads and extracts the dataset for you.
 
-The dataset is not included in this repository. If you use it, cite it as its Zenodo page asks.
+The dataset is not included in this repository. If you use it, cite its authors:
+
+```bibtex
+@misc{zhang2026semfastgym,
+  author       = {Zhang, Kevin and Ma, Magnus and Menezes, Luke and Liu, Yutong and Zhu, Yin and Stanko, Masha and Wang, Zhi Yi and Yu, Dian and Howe, Jane and Hattrick-Simpers, Jason},
+  title        = {{SEM-FASTGym}: Dataset and Reinforcement Learning Agent for Focus and Astigmatism Correction on Scanning Electron Microscope},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.25042491},
+  url          = {https://doi.org/10.5281/zenodo.25042491}
+}
+```
 
 ## Installation
 
@@ -113,7 +128,7 @@ an issue.
    python SEM-FASTGym/scripts/download_dataset.py
    ```
 
-   The last command downloads about 2.5 GB from Zenodo into `SEM-FASTGym/data/sem_fastgym_v1`. If you downloaded the
+   The last command downloads about 2.7 GB from Zenodo into `SEM-FASTGym/data/sem_fastgym_v1`. If you downloaded the
    zip yourself, use `python SEM-FASTGym/scripts/download_dataset.py --local-zip /path/to/SEM-FASTGym_v1.0.zip`.
 
 4. **Already have SEM-FASTGym or the dataset somewhere else?** Skip the clone or the download and set one or both of
@@ -206,7 +221,8 @@ pandoc REPORT.md -o REPORT.pdf --columns=400 --pdf-engine=xelatex -V mainfont="C
 ## Credits
 
 - **SEM-FASTGym**, by Kevin Zhang, Magnus Ma, Luke Menezes, Yutong Liu, Yin Zhu, Masha Stanko, Zhi Yi Wang, Dian Yu,
-  Jane Howe and Jason Hattrick-Simpers (University of Toronto): the
+  Jane Howe and Jason Hattrick-Simpers (Department of Materials Science and Engineering, University of Toronto): the
+  challenge itself, the
   [dataset](https://doi.org/10.5281/zenodo.25042491) (CC BY 4.0), the simulator, the benchmark, the baselines and the
   RL agent ([repository](https://github.com/zzy-kevin/SEM-FASTGym), MIT). The network here was trained on their data
   and every number here was measured with their benchmark.
@@ -217,7 +233,7 @@ pandoc REPORT.md -o REPORT.pdf --columns=400 --pdf-engine=xelatex -V mainfont="C
   [arXiv:2305.04977](https://arxiv.org/abs/2305.04977)) introduced reading focus and astigmatism from two images with
   a CNN, the idea behind the jump stage. No DeepFocus code or weights are used. Their paper notes a patent
   application on the method (EP21212051).
-- **The hackathon organisers**, for the challenge.
+- **The organisers of the ML in Microscopy Hackathon 3**, for hosting the event.
 - Written with the support of Claude, Anthropic's AI model.
 
 ## Licence
