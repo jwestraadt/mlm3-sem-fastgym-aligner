@@ -28,6 +28,57 @@ Exact success on held-out data, from every lattice start (25,346 episodes per ro
 
 These are results on recorded images from one microscope. The method has not been run on a live instrument.
 
+## How the other methods do here
+
+SEM-FASTGym ships 12 baselines and its own RL agent. I ran all of them under the benchmark's protocol (same five
+folds, every lattice start, 25,346 episodes each, 50-image cap), with the repository's default settings and no tuning
+of my own. A run ends in one of four ways: **success** (stopped exactly on the optimum), **wrong stop** (stopped
+somewhere else), **out of images** (never stopped), or **left the range** (asked for a setting outside the allowed
+area).
+
+| Method | Kind | Success | Mean images | Wrong stop | Out of images | Left the range |
+|:---|:---|---:|---:|---:|---:|---:|
+| **This work** | network jump + sharpness verify | **92.7 %** | 14.8 | 5.5 % | 0 % | 1.8 % |
+| Quadratic line search | sharpness search | 78.6 % | 28.4 | 17.4 % | 1.7 % | 2.3 % |
+| RL agent (SEM-FASTGym's) | reinforcement learning | 77.1 % | 23.1 | | | |
+| Hill climb | sharpness search | 70.5 % | 38.1 | 19.6 % | 9.1 % | 0.8 % |
+| Imitation learning, augmented | learned policy (DAgger) | 44.5 % | 11.7 | 53.0 % | 1.4 % | 1.1 % |
+| Imitation learning | learned policy (DAgger) | 43.3 % | 15.9 | 47.2 % | 6.9 % | 2.6 % |
+| Coordinate sweep | sharpness search | 31.7 % | 30.0 | 68.0 % | 0 % | 0.4 % |
+| Nelder-Mead | sharpness search | 31.6 % | 28.2 | 45.6 % | 2.7 % | 20.1 % |
+| BEACON | Bayesian optimisation | 23.2 % | 23.8 | 22.8 % | 0 % | 54.0 % |
+| Ong 1997 | FFT rule | 16.6 % | 38.1 | 15.8 % | 67.0 % | 0.6 % |
+| GP regression | Bayesian optimisation | 12.8 % | 10.2 | 75.8 % | 0 % | 11.4 % |
+| Random sampling | reference | 7.4 % | 50.0 | 92.6 % | 0 % | 0 % |
+| MAPFoSt | physics model, image pair | 5.2 % | 8.5 | 89.7 % | 0 % | 5.1 % |
+| DeepFocus-style pair CNN | network, image pair | 1.2 % | 5.2 | 84.6 % | 0 % | 14.2 % |
+| Stop at start | reference | 0.2 % | 1.0 | 99.8 % | 0 % | 0 % |
+
+The outcome breakdown for the RL agent was not tabulated. The row for this work is the held-out 5-fold result.
+
+How each group fails, as far as the numbers show:
+
+- **Sharpness searches** (quadratic line search, hill climb, coordinate sweep, Nelder-Mead) are slow. They need 28 to
+  38 images, and within 15 images none of them exceeds 0.2 %. When they do stop in the wrong place it is usually on a
+  false sharpness peak. Nelder-Mead also walks out of the range in a fifth of its runs.
+- **Bayesian optimisation** (BEACON, GP regression) explores too widely for a small lattice. BEACON leaves the allowed
+  range in 54 % of runs, and GP regression stops early in the wrong place in 76 %.
+- **Ong 1997** rarely decides to stop: 67 % of its runs use all 50 images without stopping.
+- **Imitation learning** is quick, about 12 to 16 images, but stops off the optimum in about half of its runs.
+- **MAPFoSt** stops after about 8 images, and 90 % of those stops are not on the optimum. It fits a physical model of
+  the probe to an image pair, and that model has to match the instrument; here it is used as the repository
+  configures it, without a calibration of my own.
+- **The DeepFocus-style network** stops after about 5 images and is almost never on the optimum. On held-out volumes
+  its reading is off by about 2 lattice steps on average, barely better than always answering "you are already there"
+  (2.06 steps), so it fits its training specimens but does not carry over to new ones. Two cautions: this is
+  SEM-FASTGym's re-implementation, trained here for 300,000 steps per fold where the default is 1,000,000 (its held-out
+  error had stopped improving), and it is not the original DeepFocus, which was built for another microscope and
+  judged by a tolerance around the optimum, not by landing on an exact lattice point.
+
+The common thread: the benchmark counts only an exact stop. Methods that estimate the optimum from one or two images
+get near it and stop one or more steps away, and methods that search by sharpness get there but spend many images.
+That reading is mine; the table is what was measured.
+
 ## Contents
 
 | Path | What it is |

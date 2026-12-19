@@ -37,7 +37,7 @@ Exact success (%), every lattice start of every held-out volume (25,346 episodes
 | MAPFoSt | 0.4 | 2.3 | 3.4 | 5.2 | 5.2 | 5.2 | 8.5 |
 | DeepFocus-style pair CNN (300k steps) | | | | | | 1.2 | 5.2 |
 
-Each "this work" column is a separate run told that budget; the other rows are one 50-image run, counted as a success within N if it succeeded in at most N images. Six more baselines (coordinate sweep, Nelder-Mead, BEACON, GP regression, Ong 1997, plain imitation learning) score between 13 % and 43 % at 50 images. The DeepFocus-style baseline was trained for 300,000 steps per fold instead of the default 1,000,000, because its held-out error had stopped improving.
+Each "this work" column is a separate run told that budget; the other rows are one 50-image run, counted as a success within N if it succeeded in at most N images. The other baselines at 50 images: plain imitation learning 43 %, coordinate sweep 32 %, Nelder-Mead 32 %, BEACON 23 %, Ong 1997 17 %, GP regression 13 %. **How they fail:** the sharpness searches need 28 to 38 images; the methods that estimate the optimum from an image pair (MAPFoSt, DeepFocus-style) stop within 5 to 9 images but off the optimum in 85 to 90 % of runs; BEACON leaves the allowed range in 54 % of runs and Ong 1997 runs out of images in 67 %. The README has the full table. The DeepFocus-style baseline was trained for 300,000 steps per fold instead of the default 1,000,000, because its held-out error had stopped improving.
 
 ![Exact success against the image budget on held-out data.](report/figs/success_vs_budget.png){width=66%}
 
