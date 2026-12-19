@@ -41,37 +41,97 @@ These are results on recorded images from one microscope. The method has not bee
 | `solver/REPORT.pdf`, `solver/REPORT.md` | The report and its source |
 | `solver/report/` | The script that draws the report's figure, and the figure |
 
-## How to run it (for the judges)
+## The dataset
 
-It needs Python 3.11 or newer, the SEM-FASTGym repository and its dataset.
+Everything here was trained and measured on the **SEM-FASTGym Dataset V1.0** by Zhang et al. (University of Toronto):
 
-> **Tested.** On Windows 11, in a new, empty Python 3.11 environment with `requirements.txt` installed (PyTorch 2.16,
-> CPU), all 14 tests passed and the self-check passed: the aligner ended 36 of 36 episodes exactly as SEM-FASTGym's own
-> evaluator did, at 10 and at 50 images, for the PyTorch, TorchScript and ONNX models. SEM-FASTGym and the dataset
-> came from an existing local copy through the `SEM_FASTGYM` variable (step 1, second option); the fresh clone and
-> download in the first option were not re-run for this test.
+- **Where:** Zenodo, [doi:10.5281/zenodo.25042491](https://doi.org/10.5281/zenodo.25042491)
+  (file `SEM-FASTGym_v1.0.zip`, about 2.5 GB; licence CC BY 4.0).
+- **What:** 25,346 real SEM micrographs (388 x 388 pixels) in 40 volumes from 10 specimens, recorded on a Hitachi
+  SU7000. Each volume is a 7 x 7 x 7, 9 x 9 x 9 or 11 x 11 x 11 lattice of focus, stigmator X and stigmator Y settings
+  around an expert-chosen optimum.
+- **Code that reads it:** [github.com/zzy-kevin/SEM-FASTGym](https://github.com/zzy-kevin/SEM-FASTGym) (simulator,
+  benchmark and baselines, MIT). Its `scripts/download_dataset.py` downloads and extracts the dataset for you.
 
-### 1. Install (once)
+The dataset is not included in this repository. If you use it, cite it as its Zenodo page asks.
 
-```sh
-git clone https://github.com/jwestraadt/mlm3-sem-fastgym-aligner
-cd mlm3-sem-fastgym-aligner
-pip install -r requirements.txt
+## Installation
 
-git clone https://github.com/zzy-kevin/SEM-FASTGym            # the solver looks for it here
-pip install -e SEM-FASTGym --no-deps
-cd SEM-FASTGym && python scripts/download_dataset.py && cd ..   # into SEM-FASTGym/data/sem_fastgym_v1
-```
+### What you need
 
-If you already have SEM-FASTGym and its dataset, skip the clone and download and point to them:
+- **Python 3.11 or newer** and **git**.
+- **About 4 GB of free disk space** for the dataset and the Python packages (about 8 GB if you also retrain).
+- **No GPU** for running and checking the aligner. A CUDA GPU is recommended only for retraining the network.
 
-```sh
-pip install -e /path/to/SEM-FASTGym --no-deps
-export SEM_FASTGYM=/path/to/SEM-FASTGym                 # PowerShell: $env:SEM_FASTGYM = "C:\path\to\SEM-FASTGym"
-export SEM_FASTGYM_DATA=/path/to/sem_fastgym_v1         # only if the dataset is not under SEM-FASTGym/data
-```
+### Windows, macOS and Linux
 
-### 2. Check it
+| System | Status |
+|:---|:---|
+| **Windows 10/11** | Tested (Windows 11, Python 3.11, PyTorch 2.16 on CPU, and on an NVIDIA GPU during development) |
+| **Linux** | Expected to work, not tested. The code is plain Python and every dependency publishes Linux packages |
+| **macOS** (Intel and Apple silicon) | Expected to work, not tested. Retraining would run on the CPU and be slow, because the training script uses a GPU only through CUDA |
+
+Paths are handled with `pathlib`, and there is no Windows-only code. If something fails on Linux or macOS, please open
+an issue.
+
+### Steps
+
+1. **Get the code and make an environment.**
+
+   Linux and macOS:
+
+   ```sh
+   git clone https://github.com/jwestraadt/mlm3-sem-fastgym-aligner
+   cd mlm3-sem-fastgym-aligner
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+   Windows (PowerShell):
+
+   ```powershell
+   git clone https://github.com/jwestraadt/mlm3-sem-fastgym-aligner
+   cd mlm3-sem-fastgym-aligner
+   py -3.11 -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+
+2. **Install the Python packages** (same on every system):
+
+   ```sh
+   pip install -r requirements.txt
+   ```
+
+   This installs NumPy, SciPy, OpenCV, Gymnasium, Matplotlib, PyTorch, ONNX Runtime and pytest. For a GPU build of
+   PyTorch, follow [pytorch.org/get-started](https://pytorch.org/get-started/locally/) first.
+
+3. **Get SEM-FASTGym and the dataset** (same on every system; run from this repository's folder):
+
+   ```sh
+   git clone https://github.com/zzy-kevin/SEM-FASTGym
+   pip install -e SEM-FASTGym --no-deps
+   python SEM-FASTGym/scripts/download_dataset.py
+   ```
+
+   The last command downloads about 2.5 GB from Zenodo into `SEM-FASTGym/data/sem_fastgym_v1`. If you downloaded the
+   zip yourself, use `python SEM-FASTGym/scripts/download_dataset.py --local-zip /path/to/SEM-FASTGym_v1.0.zip`.
+
+4. **Already have SEM-FASTGym or the dataset somewhere else?** Skip the clone or the download and set one or both of
+   these instead:
+
+   ```sh
+   pip install -e /path/to/SEM-FASTGym --no-deps
+   export SEM_FASTGYM=/path/to/SEM-FASTGym              # PowerShell: $env:SEM_FASTGYM = "C:\path\to\SEM-FASTGym"
+   export SEM_FASTGYM_DATA=/path/to/sem_fastgym_v1      # only if the dataset is not under SEM-FASTGym/data
+   ```
+
+**What was tested:** on Windows 11, in a new, empty Python 3.11 environment with steps 1, 2 and 4, all 14 tests and
+the self-check below passed. The clone and download in step 3 use SEM-FASTGym's own script and were not re-run for
+this test.
+
+## Using it
+
+### 1. Check the installation
 
 ```sh
 python -m solver.aligner --self-check     # about 1 minute
@@ -81,7 +141,7 @@ python -m pytest solver/tests -q
 The self-check compares the exported networks with the PyTorch one on real image pairs, then runs the aligner through
 its microscope interface on the simulator and compares every episode with SEM-FASTGym's `evaluate_controller`.
 
-### 3. Run it on the benchmark
+### 2. Run it on the benchmark
 
 ```python
 from sem_fastgym import evaluate_controller
@@ -97,9 +157,9 @@ print(s["exact_success"], s["mean_steps"])
 
 `max_steps` is the image budget; the controller plans around it. Note that the released network was trained on all
 40 volumes, so this run scores it on images it has seen. The held-out numbers in the table came from networks trained
-without the test volumes (step 5).
+without the test volumes (see *Retrain the network*).
 
-### 4. Run it on a microscope
+### 3. Run it on a microscope
 
 Give the aligner an object with four methods and a function that grabs an image, the same interface as SEM-FASTGym's
 `scripts/afas_rl_v2.py`:
@@ -118,7 +178,7 @@ Optional limits (`focus_range`, `stig_x_range`, `stig_y_range`, `max_offset`) ar
 on the simulator and on a synthetic microscope only. On a real instrument the step sizes and stigmator axes must be
 calibrated and the network fine-tuned first; see the report's limitations.
 
-### 5. Retrain
+### 4. Retrain the network
 
 ```sh
 python -m solver.data                                              # once: cache the volumes as arrays (about 3.8 GB)
@@ -135,7 +195,7 @@ One training takes about 20 minutes on a single GPU.
 - **The per-fold and per-day networks** behind the held-out numbers, and the scripts that tuned the controller's
   settings on training volumes and produced the tables in the report. They are development code with large intermediate
   files; the settings they chose are in `solver/model/config.json`.
-- **SEM-FASTGym and its dataset.** Both are the work of their authors and are fetched in step 1.
+- **SEM-FASTGym and its dataset.** Both are the work of their authors; see *The dataset* and *Installation*.
 
 To rebuild the PDF from `solver/` (needs pandoc and XeLaTeX):
 

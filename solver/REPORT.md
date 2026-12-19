@@ -52,7 +52,7 @@ Each "this work" column is a separate run told that budget; the other rows are o
 
 **How settings were chosen.** All settings (prior widths, guard thresholds, tie margin) were chosen on training volumes only, per fold, with networks that had not seen the held-out volumes. The released model applies the same procedure to all 40 volumes; the numbers above are the held-out estimates of that procedure, not scores of the released model on its own training data.
 
-**The deliverable.** `solver/aligner.py` runs the controller through a small microscope interface (get/set focus, get/set stigmators, grab an image), the same shape as SEM-FASTGym's deployment script. Driven through that interface on the simulator it reproduces the benchmark's episodes exactly (160 of 160 with PyTorch; 159 of 160 with the ONNX export).
+**The code.** `solver/aligner.py` runs the controller through a small microscope interface (get/set focus, get/set stigmators, grab an image), the same shape as SEM-FASTGym's deployment script. Driven through that interface on the simulator it reproduces the benchmark's episodes exactly (160 of 160 with PyTorch; 159 of 160 with the ONNX export).
 
 # Limitations
 
